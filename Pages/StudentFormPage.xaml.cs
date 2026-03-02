@@ -27,12 +27,12 @@ namespace Pract12.Pages
         private UserService _service = new();
         public User _user = new();
         bool isEdit = false;
-        public ObservableCollection<string> AvailableAvatars { get; }
+        public ObservableCollection<string> Avatars { get; }
         public StudentFormPage(User? _editStudent = null)
         {
             InitializeComponent();
             var rolesService = RolesService.Roles;
-            AvailableAvatars = new ObservableCollection<string>
+            Avatars = new ObservableCollection<string>
             {
                 "C:\\Users\\st310-02\\Desktop\\Pract12\\Avatar\\images.png"
             };
@@ -48,7 +48,7 @@ namespace Pract12.Pages
             {
                 _user = new User();
                 _user.UserProfile = new UserProfile();
-                _user.UserProfile.AvatarUrl = AvailableAvatars[0];
+                _user.UserProfile.AvatarUrl = Avatars[0];
                 _user.Role = rolesService[0];
             }
 

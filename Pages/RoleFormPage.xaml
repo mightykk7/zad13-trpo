@@ -7,6 +7,7 @@
       xmlns:local="clr-namespace:Pract12.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
+      DataContext="{Binding RelativeSource={RelativeSource Self}}"
       Title="RoleFormPage">
 
     <Grid>

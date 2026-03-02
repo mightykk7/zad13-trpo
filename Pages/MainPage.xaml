@@ -38,6 +38,21 @@
                         <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}" Text="{Binding Name}"/>
                         <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}" Text="{Binding Email}"/>
                         <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}" Text="{Binding CreatedAt, StringFormat={}{0:dd.MM.yyyy}}"/>
+                        <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}">
+                                <Run Text="Аватар: "/>   
+                                <Image Source="{Binding UserProfile.AvatarUrl}" 
+                                       Height="100" Width="100"/>
+                                <Run Text="Номер телефона: "/>
+                                <Run Text="{Binding UserProfile.Phone}"/>
+                                <Run Text="День рождения: "/>
+                                <Run Text="{Binding UserProfile.Birthday, StringFormat='{}{0:dd.MM.yyyy}'}"/>
+                                <Run Text="Биография: "/>
+                                <Run Text="{Binding UserProfile.Bio}"/>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource MaterialDesignBody1TextBlock}">
+                                <Run Text="Роль: "/>  
+                                <Run Text="{Binding Role.Title}"/>
+                        </TextBlock>
                     </StackPanel>
                 </DataTemplate>
             </ListView.ItemTemplate>

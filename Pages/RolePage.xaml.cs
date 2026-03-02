@@ -28,6 +28,7 @@ namespace Pract12.Pages
         public RolePage()
         {
             InitializeComponent();
+            
         }
 
         private void back(object sender, RoutedEventArgs e)
