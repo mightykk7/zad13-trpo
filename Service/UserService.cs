@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Pract12.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace Pract12.Service
 {
@@ -23,10 +24,20 @@ namespace Pract12.Service
 
         public void Add(User user)
         {
-            user.CreatedAt = DateTime.Now;
-
-            _db.Users.Add(user);
+            var _user = new User
+            {
+                Login = user.Login,
+                Name = user.Name,
+                Email = user.Email,
+                Password = user.Password,
+                CreatedAt = user.CreatedAt,
+                UserProfile = user.UserProfile,
+                RoleId = user.RoleId,
+                Role = user.Role,
+            };
+            _db.Add<User>(_user);
             Commit();
+            Users.Add(_user);
         }
 
         public void Update(User user)
@@ -39,7 +50,8 @@ namespace Pract12.Service
             _db.Users.Remove(user);
             if (Commit() > 0)
             {
-                Users.Remove(user);
+                if (Users.Contains(user))
+                    Users.Remove(user);
             }
         }
 
@@ -47,7 +59,11 @@ namespace Pract12.Service
 
         public void GetAll()
         {
-            var users = _db.Users.ToList();
+            var users = _db.Users
+                .Include(s => s.UserProfile)
+                .Include(s => s.Role)
+                .ToList();
+
             Users.Clear();
             foreach (var user in users)
             {

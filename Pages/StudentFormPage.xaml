@@ -67,7 +67,7 @@
             </StackPanel>
             <StackPanel Margin="0,5">
                 <Label>Аватарка</Label>
-                <ComboBox ItemsSource="{Binding AvailableAvatars, RelativeSource={RelativeSource AncestorType=Page}}" 
+                <ComboBox ItemsSource="{Binding Avatars, RelativeSource={RelativeSource AncestorType=Page}}" 
                           SelectedItem="{Binding UserProfile.AvatarUrl, UpdateSourceTrigger=PropertyChanged}"
                           Height="40">
                     <ComboBox.ItemTemplate>
@@ -97,14 +97,8 @@
             </StackPanel>
             <StackPanel Margin="0,5">
                 <Label>День рождения</Label>
-                <TextBox Style="{StaticResource MaterialDesignTextBox}" >
-                    <Binding Path="UserProfile.Birthday" UpdateSourceTrigger="PropertyChanged" 
-                             StringFormat='{}{0:dd.MM.yyyy}'>
-                        <Binding.ValidationRules>
-                            <validators:Data/>
-                        </Binding.ValidationRules>
-                    </Binding>
-                </TextBox>
+                <DatePicker SelectedDate="{Binding UserProfile.Birthday}" Style="{StaticResource MaterialDesignDatePicker}">
+                </DatePicker>
             </StackPanel>
             <StackPanel Margin="0,5">
                 <Label>Биография</Label>

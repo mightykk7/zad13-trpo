@@ -25,10 +25,10 @@ namespace Pract12.Pages
     public partial class StudentFormPage : Page
     {
         private UserService _service = new();
-        public User _user = new();
+        public User _currentUser = new();
         bool isEdit = false;
         public ObservableCollection<string> Avatars { get; }
-        public StudentFormPage(User? _editStudent = null)
+        public StudentFormPage(User? _editUser = null)
         {
             InitializeComponent();
             var rolesService = RolesService.Roles;
@@ -36,34 +36,34 @@ namespace Pract12.Pages
             {
                 "C:\\Users\\st310-02\\Desktop\\Pract12\\Avatar\\images.png"
             };
-            if (_editStudent != null)
+            if (_editUser != null)
             {
-                _user = _editStudent;
-                if (_user.UserProfile == null)
-                    _user.UserProfile = new UserProfile();
+                _currentUser = _editUser;
+                if (_currentUser.UserProfile == null)
+                    _currentUser.UserProfile = new UserProfile();
 
                 isEdit = true;
             }
             else
             {
-                _user = new User();
-                _user.UserProfile = new UserProfile();
-                _user.UserProfile.AvatarUrl = Avatars[0];
-                _user.Role = rolesService[0];
+                _currentUser = new User();
+                _currentUser.UserProfile = new UserProfile();
+                _currentUser.UserProfile.AvatarUrl = Avatars[0];
+                _currentUser.Role = rolesService[0];
             }
 
-            DataContext = _user;
+            DataContext = _currentUser;
         }
         private void save(object sender, RoutedEventArgs e)
         {
-            if (!string.IsNullOrEmpty(_user.Name) && !string.IsNullOrEmpty(_user.Email) && !string.IsNullOrEmpty(_user.Login) && !string.IsNullOrEmpty(_user.Password) && _user.Role != null && !string.IsNullOrEmpty(_user.UserProfile.Bio) && !string.IsNullOrEmpty(_user.UserProfile.Phone))
+            if (!string.IsNullOrEmpty(_currentUser.Name) && !string.IsNullOrEmpty(_currentUser.Email) && !string.IsNullOrEmpty(_currentUser.Login) && !string.IsNullOrEmpty(_currentUser.Password) && _currentUser.Role != null && !string.IsNullOrEmpty(_currentUser.UserProfile.Bio) && !string.IsNullOrEmpty(_currentUser.UserProfile.Phone))
             {
                 if (isEdit)
                     _service.Commit();
                 else
                 {
-                    _user.CreatedAt = DateTime.Now;
-                    _service.Add(_user);
+                    _currentUser.CreatedAt = DateTime.Now;
+                    _service.Add(_currentUser);
                 }
                 MessageBox.Show("Успешно");
                 NavigationService.GoBack();
